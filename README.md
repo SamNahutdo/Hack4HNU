@@ -290,12 +290,12 @@ The challenge repository covers various offensive and defensive cybersecurity to
 Every valid challenge flag follows the standard format:
 
 ```text
-HNU{flag_text_goes_here}
+HNUCTF{flag_text_goes_here}
 ```
 
-* **Prefix**: Always starts with `HNU{` (uppercase).
+* **Prefix**: Always starts with `HNUCTF{` (uppercase).
 * **Suffix**: Always ends with `}`.
-* **Inner Text**: May contain alphanumeric characters, underscores, leetspeak, or special symbols (for example `HNU{sample_flag_2026}`).
+* **Inner Text**: May contain alphanumeric characters, underscores, leetspeak, or special symbols (for example `HNUCTF{sample_flag_2026}`).
 
 ### Solving Workflow
 
@@ -309,7 +309,7 @@ HNU{flag_text_goes_here}
                                                                   v
 +------------------+     +-----------------------+     +----------------------+
 | 6. Earn Points!  | <-- | 5. Verification Match | <-- | 4. Submit Flag       |
-| Team total rises |     | Constant-time match   |     | Format: HNU{...}     |
+| Team total rises |     | Constant-time match   |     | Format: HNUCTF{...}     |
 | & solve recorded |     | prevents timing leak  |     | Instant live feedback|
 +------------------+     +-----------------------+     +----------------------+
 ```

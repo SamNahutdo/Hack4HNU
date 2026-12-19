@@ -2,25 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
 
 const CATEGORIES = [
-  'Web',
+  'AI/ML Security',
+  'Binary Exploitation (Pwn)',
+  'Cloud Security',
   'Cryptography',
-  'Reverse Engineering',
-  'Binary Exploitation',
-  'Forensics',
+  'Digital Forensics',
+  'Miscellaneous',
+  'Mobile Security',
+  'Networking',
   'OSINT',
-  'Network',
+  'Password Cracking',
+  'Programming',
+  'Reverse Engineering',
   'Steganography',
-  'Hardware / IoT',
-  'Mobile',
-  'Sanity',
-  'Bonus',
-  'Pwn',
-  'Miscellaneous'
+  'Web Exploitation'
 ];
 const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 
 const BLANK_CHALLENGE = {
-  title: '', author: '', category: 'Web', difficulty: 'Easy', points: 100,
+  title: '', author: '', category: CATEGORIES[0], difficulty: 'Easy', points: 100,
   correct_flag: '', description: '', target_info: '', is_enabled: true
 };
 
@@ -373,6 +373,9 @@ export default function ChallengeManagementPage() {
                     onChange={(e) => setEditChallenge({ ...editChallenge, category: e.target.value })}
                     className="w-full bg-[#151b24] border border-[#344054] rounded-lg p-2 text-slate-100 focus:border-[#10b981] focus:outline-none"
                   >
+                    {!CATEGORIES.includes(editChallenge.category) && (
+                      <option value={editChallenge.category} hidden>{editChallenge.category}</option>
+                    )}
                     {CATEGORIES.map(c => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -421,14 +424,14 @@ export default function ChallengeManagementPage() {
               {/* Correct Flag Input */}
               <div className="bg-rose-950/40 p-3 rounded-lg border border-rose-500/40 space-y-1">
                 <label className="block text-rose-300 font-bold uppercase tracking-wider">
-                  Correct Flag Key (Format: HNU&#123;...&#125;)
+                  Correct Flag Key (Format: HNUCTF&#123;...&#125;)
                 </label>
                 <input
                   type="text"
                   value={editChallenge.correct_flag || ''}
                   onChange={(e) => setEditChallenge({ ...editChallenge, correct_flag: e.target.value })}
                   required
-                  placeholder="HNU{your_secret_flag}"
+                  placeholder="HNUCTF{your_secret_flag}"
                   className="w-full bg-[#151b24] border border-rose-500/40 rounded p-2 text-slate-100 font-bold select-all focus:border-[#10b981] focus:outline-none"
                 />
               </div>
@@ -622,6 +625,7 @@ export default function ChallengeManagementPage() {
                     <button
                       key={c}
                       type="button"
+                      aria-pressed={newChallenge.category === c}
                       onClick={() => setNewChallenge({ ...newChallenge, category: c })}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${newChallenge.category === c
                         ? 'bg-[#006633] border-[#eab308] text-white shadow-sm'
@@ -672,11 +676,11 @@ export default function ChallengeManagementPage() {
               {/* Flag */}
               <div className="bg-rose-950/40 p-3 rounded-xl border border-rose-500/40 space-y-1">
                 <label className="block text-rose-300 font-bold uppercase tracking-wider text-[10px]">
-                  Correct Flag (Format: HNU&#123;...&#125;)
+                  Correct Flag (Format: HNUCTF&#123;...&#125;)
                 </label>
                 <input type="text" value={newChallenge.correct_flag}
                   onChange={(e) => setNewChallenge({ ...newChallenge, correct_flag: e.target.value })}
-                  required placeholder="HNU{your_secret_flag}"
+                  required placeholder="HNUCTF{your_secret_flag}"
                   className="w-full bg-[#151b24] border border-rose-500/40 rounded-lg p-2 text-slate-100 font-bold placeholder-slate-500 focus:border-[#10b981] focus:outline-none" />
               </div>
 

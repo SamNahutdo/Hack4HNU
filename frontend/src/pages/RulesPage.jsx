@@ -228,8 +228,8 @@ export default function RulesPage({ isAdmin = false }) {
                   )}
                 </div>
                 <p className="mt-1.5 whitespace-pre-line break-words text-sm font-semibold leading-relaxed text-white sm:text-base">
-                  {rule.content.split(/(HNU\{\.\.\.\})/g).map((part, partIndex) => (
-                    part === 'HNU{...}'
+                  {rule.content.split(/(HNUCTF\{\.\.\.\})/g).map((part, partIndex) => (
+                    part === 'HNUCTF{...}'
                       ? <code key={partIndex} className="font-mono font-bold">{part}</code>
                       : part
                   ))}

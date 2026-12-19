@@ -401,7 +401,7 @@ if ($dbConnected && $pdo) {
             [
                 'id' => 1,
                 'title' => 'Welcome to HNU CTF 2026',
-                'content' => 'Welcome participants to Holy Name University Cyber Security Challenge Platform! Competition duration is 7 hours. Flags format: HNU{flag}. All 4 team members contribute to team points!',
+                'content' => 'Welcome participants to Holy Name University Cyber Security Challenge Platform! Competition duration is 7 hours. Flags format: HNUCTF{flag}. All 4 team members contribute to team points!',
                 'category' => 'Competition',
                 'is_pinned' => 1,
                 'created_at' => date('Y-m-d H:i:s', time() - 86400),

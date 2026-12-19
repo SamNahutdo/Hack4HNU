@@ -1,25 +1,14 @@
 <?php
 /**
  * HNU CTF - Server-Side Flag Verification Engine
- * Strictly validates HNU{...} format, prevents duplicate solves,
+ * Strictly validates HNUCTF{...} format, prevents duplicate solves,
  * securely verifies against backend stored flags, and triggers SOC monitoring.
  */
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/audit_logger.php';
 require_once __DIR__ . '/brute_force_detection.php';
-
-/**
- * Validate that submitted flag strictly follows HNU{...} format.
- */
-function isValidFlagFormat($flag) {
-    if (!is_string($flag)) {
-        return false;
-    }
-    $trimmed = trim($flag);
-    // Format: HNU{content} where content is at least 1 character
-    return (bool)preg_match('/^HNU\{[^\r\n\{\}]+\}$/', $trimmed);
-}
+require_once __DIR__ . '/flag_format.php';
 
 /**
  * Process a flag submission.
@@ -44,7 +33,7 @@ function verifyAndProcessFlag($userId, $username, $challengeId, $submittedFlag, 
         return [
             'status' => 'error',
             'code' => 'INVALID_FORMAT',
-            'message' => 'Invalid flag format. Flags must follow the standard pattern: HNU{...}'
+            'message' => FLAG_FORMAT_ERROR
         ];
     }
 
@@ -112,7 +101,7 @@ function verifyAndProcessFlag($userId, $username, $challengeId, $submittedFlag, 
     }
 
     // 4. Case-sensitive comparison
-    $isCorrect = (strcmp($submittedFlag, $challenge['correct_flag']) === 0) ? 1 : 0;
+    $isCorrect = (int)hash_equals($challenge['correct_flag'], $submittedFlag);
     $pointsToAward = $isCorrect ? (int)$challenge['points'] : 0;
 
     // 5. Record the submission in submissions table

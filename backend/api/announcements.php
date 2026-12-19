@@ -21,7 +21,7 @@ function getDefaultDemoAnnouncements() {
         [
             'id' => 1,
             'title' => 'Welcome to HNU CTF 2026',
-            'content' => 'Welcome participants to Holy Name University Cyber Security Challenge Platform! The competition is live. Flags format: HNU{flag}.',
+            'content' => 'Welcome participants to Holy Name University Cyber Security Challenge Platform! The competition is live. Flags format: HNUCTF{flag}.',
             'category' => 'Competition',
             'is_pinned' => 1,
             'created_at' => date('Y-m-d H:i:s', time() - 86400),

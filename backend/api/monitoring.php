@@ -440,9 +440,9 @@ switch ($action) {
                     'reason' => 'Repeated burst submissions'
                 ],
                 'submission_history' => [
-                    ['id' => 101, 'submitted_flag' => 'HNU{guess_flag_1}', 'is_correct' => 0, 'submitted_at' => date('Y-m-d H:i:s', time() - 30), 'username' => 'cyberspartan', 'challenge_title' => 'Bypass the Firewall', 'category' => 'Web'],
-                    ['id' => 100, 'submitted_flag' => 'HNU{guess_flag_2}', 'is_correct' => 0, 'submitted_at' => date('Y-m-d H:i:s', time() - 40), 'username' => 'cyberspartan', 'challenge_title' => 'Bypass the Firewall', 'category' => 'Web'],
-                    ['id' => 99,  'submitted_flag' => 'HNU{guess_flag_3}', 'is_correct' => 0, 'submitted_at' => date('Y-m-d H:i:s', time() - 55), 'username' => 'cyberspartan', 'challenge_title' => 'Bypass the Firewall', 'category' => 'Web'],
+                    ['id' => 101, 'submitted_flag' => 'HNUCTF{guess_flag_1}', 'is_correct' => 0, 'submitted_at' => date('Y-m-d H:i:s', time() - 30), 'username' => 'cyberspartan', 'challenge_title' => 'Bypass the Firewall', 'category' => 'Web'],
+                    ['id' => 100, 'submitted_flag' => 'HNUCTF{guess_flag_2}', 'is_correct' => 0, 'submitted_at' => date('Y-m-d H:i:s', time() - 40), 'username' => 'cyberspartan', 'challenge_title' => 'Bypass the Firewall', 'category' => 'Web'],
+                    ['id' => 99,  'submitted_flag' => 'HNUCTF{guess_flag_3}', 'is_correct' => 0, 'submitted_at' => date('Y-m-d H:i:s', time() - 55), 'username' => 'cyberspartan', 'challenge_title' => 'Bypass the Firewall', 'category' => 'Web'],
                 ],
                 'security_events' => [
                     ['id' => 1, 'event_type' => 'BRUTE_FORCE_HIGH_RISK', 'result' => 'TRIGGERED', 'threat_level' => 'High', 'detection_reason' => 'Burst submissions threshold triggered', 'created_at' => date('Y-m-d H:i:s', time() - 50)]

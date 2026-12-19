@@ -46,7 +46,7 @@ switch ($action) {
                 sendJsonResponse([
                     'status' => 'error',
                     'code' => 'INVALID_FORMAT',
-                    'message' => 'Invalid flag format. Flags must follow the standard pattern: HNU{...}'
+                    'message' => FLAG_FORMAT_ERROR
                 ], 400);
             }
 
@@ -92,7 +92,7 @@ switch ($action) {
                 ]);
             }
 
-            $isCorrect = (strcmp($flag, $target['correct_flag']) === 0);
+            $isCorrect = hash_equals($target['correct_flag'], $flag);
 
             // Log this team submission for accurate team analytics
             $_SESSION['demo_team_submissions'][$teamKey][] = [

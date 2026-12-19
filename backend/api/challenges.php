@@ -11,6 +11,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../middleware/auth.php';
 require_once __DIR__ . '/../middleware/admin.php';
 require_once __DIR__ . '/../includes/upload_handler.php';
+require_once __DIR__ . '/../includes/flag_format.php';
 
 setupCorsHeaders();
 ensureSessionStarted();
@@ -23,6 +24,13 @@ $currentUser = getOptionalAuth();
 
 function getManifestPath() {
     return __DIR__ . '/../../storage/challenges_data.json';
+}
+
+function validateChallengeFlag($flag): string {
+    if (!isValidFlagFormat($flag)) {
+        sendJsonResponse(['status' => 'error', 'message' => FLAG_FORMAT_ERROR], 400);
+    }
+    return trim($flag);
 }
 
 function getFallbackChallenges() {
@@ -297,6 +305,7 @@ switch ($action) {
             sendJsonResponse(['status' => 'error', 'message' => 'Challenge ID required'], 400);
         }
 
+        $input['correct_flag'] = validateChallengeFlag($input['correct_flag'] ?? null);
         if ($dbConnected && $pdo) {
             ensureCategoryVarchar($pdo);
             ensureAuthorColumn($pdo);
@@ -380,6 +389,7 @@ switch ($action) {
         if (empty($input['title']) || empty($input['correct_flag'])) {
             sendJsonResponse(['status' => 'error', 'message' => 'Title and correct flag are required'], 400);
         }
+        $input['correct_flag'] = validateChallengeFlag($input['correct_flag']);
         $slug = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', $input['title'])), '-') . '-' . time();
 
         if ($dbConnected && $pdo) {

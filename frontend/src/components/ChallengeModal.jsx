@@ -323,7 +323,7 @@ export default function ChallengeModal({ challenge, onClose, onSolveSuccess, onI
                   type="text"
                   value={flag}
                   onChange={(e) => setFlag(e.target.value)}
-                  placeholder="HNU{flag_is_Hidden}"
+                  placeholder="HNUCTF{flag_is_Hidden}"
                   disabled={challenge.is_solved}
                   className="w-full bg-[#151b24] border border-[#344054] focus:border-[#10b981] rounded-xl px-4 py-2.5 text-sm font-mono text-slate-100 placeholder-slate-500 disabled:opacity-50 transition-colors focus:outline-none"
                   required
