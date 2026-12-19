@@ -22,7 +22,7 @@ function handleAttachmentUpload($challengeId, $slug, $file) {
         'pcap', 'pcapng', 'cap',
         'txt', 'md', 'pdf', 'log', 'conf', 'ini', 'cfg', 'env', 'bak',
         'py', 'c', 'cpp', 'h', 'java', 'go', 'rs', 'rb', 'sh', 'ps1', 'js', 'ts', 'html', 'css', 'php',
-        'json', 'csv', 'xml', 'yaml', 'yml', 'sql', 'db', 'sqlite',
+        'json', 'csv', 'dat', 'xml', 'yaml', 'yml', 'sql', 'db', 'sqlite',
         'bin', 'elf', 'exe', 'dll', 'so', 'apk', 'ipa', 'img', 'iso', 'ovpn',
         'key', 'pem', 'pub', 'crt', 'enc', 'asc', 'gpg',
         'wav', 'mp3', 'mp4', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'
