@@ -4,6 +4,7 @@ import { api } from '../services/api';
 const CATEGORIES = [
   'AI/ML Security',
   'Binary Exploitation (Pwn)',
+  'Bonus',
   'Cloud Security',
   'Cryptography',
   'Digital Forensics',
