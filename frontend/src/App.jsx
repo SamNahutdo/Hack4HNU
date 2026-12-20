@@ -89,6 +89,13 @@ export default function App() {
     }, 900);
   };
 
+  const handleTabChange = (tab) => {
+    if (tab === 'profile' || tab === 'team') {
+      window.scrollTo(0, 0);
+    }
+    setActiveTab(tab);
+  };
+
   const handleLogout = async () => {
     await api.logout();
     setUser(null);
@@ -124,7 +131,7 @@ export default function App() {
         user={user}
         onLogout={handleLogout}
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={handleTabChange}
         dbConnected={dbConnected}
       />
 

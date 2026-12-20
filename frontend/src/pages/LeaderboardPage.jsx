@@ -142,8 +142,8 @@ export default function LeaderboardPage({ currentUser }) {
       <div className="space-y-6">
 
         {/* Big Team Name at the very top */}
-        <div className="text-center pt-2 pb-1">
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-100 tracking-tight">
+        <div className="text-center pt-6 sm:pt-8 pb-1">
+          <h1 className="text-3xl sm:text-5xl font-black text-slate-100 tracking-tight break-words">
             {team.team_name}
           </h1>
           <p className="text-xs font-mono text-slate-400 mt-1.5">
@@ -376,12 +376,17 @@ export default function LeaderboardPage({ currentUser }) {
       {adminTab === 'teams' && (
         <div key="teams" className="ios-page-enter bg-[#151b24]/40 border border-[#344054] rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono text-white">
-              <thead className="bg-[#151b24]/80 text-white border-b border-[#344054] uppercase tracking-wider text-[11px]">
+            <table className="w-full table-fixed text-left text-xs font-mono text-white">
+              <colgroup>
+                <col className="w-14 sm:w-24" />
+                <col />
+                <col className="w-[5.5rem] sm:w-48 lg:w-64" />
+              </colgroup>
+              <thead className="bg-[#151b24]/80 text-white border-b border-[#344054] uppercase tracking-wider text-[10px] sm:text-[11px]">
                 <tr>
-                  <th className="px-6 py-4">Rank</th>
-                  <th className="px-6 py-4">Team Name</th>
-                  <th className="px-6 py-4">Total Score</th>
+                  <th className="pl-2 sm:pl-6 py-4">Rank</th>
+                  <th className="px-1.5 sm:px-4 py-4">Team Name</th>
+                  <th className="pr-3 sm:pr-12 lg:pr-24 py-4 text-right">Total Score</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#344054]/60 text-white">
@@ -404,17 +409,17 @@ export default function LeaderboardPage({ currentUser }) {
                       onClick={() => openAdminTargetSolves('team', t.team_id, t.team_name, t.total_points)}
                       className={`odd:bg-[#222a38]/50 even:bg-[#222a38]/20 hover:bg-[#293244]/70 transition-colors cursor-pointer ${getTopRankRowAccent(t.rank)}`}
                     >
-                      <td className="px-6 py-4 whitespace-nowrap text-white">
+                      <td className="pl-2 sm:pl-6 py-4 whitespace-nowrap text-white">
                         {getRankBadge(t.rank)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-1.5 sm:px-4 py-4 break-words">
                         <span className="text-sm font-bold text-white hover:underline font-sans transition-colors">
                           {t.team_name}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="pr-3 sm:pr-12 lg:pr-24 py-4 text-right tabular-nums">
                         <span className="text-sm font-bold text-white">
-                          {t.total_points} <span className="text-[10px] font-normal text-white/80">PTS</span>
+                          {t.total_points}
                         </span>
                       </td>
                     </tr>
@@ -430,13 +435,19 @@ export default function LeaderboardPage({ currentUser }) {
       {adminTab === 'individuals' && (
         <div key="individuals" className="ios-page-enter bg-[#151b24]/40 border border-[#344054] rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono text-white">
-              <thead className="bg-[#151b24]/80 text-white border-b border-[#344054] uppercase tracking-wider text-[11px]">
+            <table className="w-full table-fixed text-left text-xs font-mono text-white">
+              <colgroup>
+                <col className="w-14 sm:w-24" />
+                <col className="w-[32%] sm:w-40 lg:w-48" />
+                <col />
+                <col className="w-[5.5rem] sm:w-48 lg:w-64" />
+              </colgroup>
+              <thead className="bg-[#151b24]/80 text-white border-b border-[#344054] uppercase tracking-wider text-[10px] sm:text-[11px]">
                 <tr>
-                  <th className="px-6 py-4">Rank</th>
-                  <th className="px-6 py-4">Participant</th>
-                  <th className="px-6 py-4">Team</th>
-                  <th className="px-6 py-4">Individual Score</th>
+                  <th className="pl-2 sm:pl-6 py-4">Rank</th>
+                  <th className="px-1.5 sm:px-4 py-4">Participant</th>
+                  <th className="px-1.5 sm:px-4 py-4">Team</th>
+                  <th className="pr-3 sm:pr-12 lg:pr-24 py-4 text-right">Individual Score</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#344054]/60 text-white">
@@ -459,22 +470,22 @@ export default function LeaderboardPage({ currentUser }) {
                       onClick={() => openAdminTargetSolves('user', ind.user_id, ind.username, ind.total_points)}
                       className={`odd:bg-[#222a38]/50 even:bg-[#222a38]/20 hover:bg-[#293244]/70 transition-colors cursor-pointer ${getTopRankRowAccent(ind.rank)}`}
                     >
-                      <td className="px-6 py-4 whitespace-nowrap text-white">
+                      <td className="pl-2 sm:pl-6 py-4 whitespace-nowrap text-white">
                         {getRankBadge(ind.rank)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-1.5 sm:px-4 py-4 break-words">
                         <span className="text-sm font-bold text-white hover:underline font-sans transition-colors">
                           {ind.username}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-1.5 sm:px-4 py-4 break-words">
                         <span className="text-white font-medium">
                           {ind.team_name}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="pr-3 sm:pr-12 lg:pr-24 py-4 text-right tabular-nums">
                         <span className="text-sm font-bold text-white">
-                          {ind.total_points} <span className="text-[10px] font-normal text-white/80">PTS</span>
+                          {ind.total_points}
                         </span>
                       </td>
                     </tr>

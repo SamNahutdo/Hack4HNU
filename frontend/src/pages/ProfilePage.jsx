@@ -70,8 +70,8 @@ export default function ProfilePage({ user }) {
     <div className="space-y-6">
 
       {/* Big Participant Name at the very top (matching Team page UI) */}
-      <div className="text-center pt-2 pb-1">
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-100 tracking-tight">
+      <div className="text-center pt-6 sm:pt-8 pb-1">
+        <h1 className="text-3xl sm:text-5xl font-black text-slate-100 tracking-tight break-words">
           {user?.username}
         </h1>
         <p className="text-xs font-mono text-slate-400 mt-1.5">
